@@ -66,11 +66,11 @@ in
         displayManager = {
           sddm = {
             enable = true;
-            # TODO: Remove after dendritic refactor
-            wayland.enable = true;
           };
           defaultSession = "hyprland";
         };
+
+        xserver.enable = true;
       };
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

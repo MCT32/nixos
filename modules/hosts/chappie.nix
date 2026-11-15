@@ -20,6 +20,7 @@ in
         config.flake.modules.nixos.base
 
         config.flake.modules.nixos.hyprland
+        config.flake.modules.nixos.steam
 
         inputs.hardware.nixosModules.framework-amd-ai-300-series
         inputs.disko.nixosModules.disko

@@ -20,6 +20,7 @@ in
         config.flake.modules.nixos.base
 
         config.flake.modules.nixos.hyprland
+        config.flake.modules.nixos.steam
 
         inputs.hardware.nixosModules.common-gpu-nvidia
         inputs.hardware.nixosModules.common-cpu-amd
@@ -32,7 +33,6 @@ in
         ../../hosts/common/optional/docker.nix
         ../../hosts/common/optional/flatpak.nix
         ../../hosts/common/optional/heroic.nix
-        ../../hosts/common/optional/steam.nix
         ../../hosts/common/optional/localsend.nix
         ../../hosts/common/optional/nix-ld.nix
         ../../hosts/common/optional/pipewire.nix

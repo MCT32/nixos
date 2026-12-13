@@ -16,8 +16,7 @@
       # Seems to be required to fix DNS issues
       services.resolved.enable = true;
 
-      # TODO: Define "/persist" somewhere else
-      preservation.preserveAt."/persist".directories = [
+      preservation.preserveAt.${config.persistance.root}.directories = [
         "/var/lib/tailscale"
 
         # Cache

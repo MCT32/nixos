@@ -28,7 +28,7 @@
         mangohud
       ];
 
-      preservation.preserveAt."/persist".users.sethh.directories = [
+      preservation.preserveAt.${config.persistance.root}.users.sethh.directories = [
         ".local/share/Steam"
         ".steam"
 

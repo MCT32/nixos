@@ -28,11 +28,11 @@ in
           force = true;
 
           packages = with pkgs.nur.repos.rycee.firefox-addons; [
-            ublock-origin
-            sidebery
-            tridactyl
-            multi-account-containers
-            cookie-autodelete
+            ublock-origin # TODO: Configure settings
+            sidebery # TODO: Configure settings
+            tridactyl # TODO: Configure settings
+            multi-account-containers # TODO: Configure settings
+            cookie-autodelete # TODO: Configure settings
             sponsorblock # TODO: Configure settings
             enhancer-for-youtube # TODO: Configure settings
             keepassxc-browser # TODO: Configure settings
@@ -97,6 +97,9 @@ in
           # Disable cookie clearing, handled by extension instead
           "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
           "privacy.clearOnShutdown.cookies" = false;
+
+          # Allows extensions to automatically be enabled declaritively
+          "extensions.autoDisableScopes" = 0;
         };
 
         containersForce = true;

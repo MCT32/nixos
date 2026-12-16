@@ -60,9 +60,11 @@
     };
 
     nvidia = {
-      open = true;
+      open = false;
       modesetting.enable = true;
       prime.offload.enable = false;
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
   };
 

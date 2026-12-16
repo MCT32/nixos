@@ -25,6 +25,7 @@ in
       "vboxusers"
       "wpa_supplicant"
       "wheel"
+      "wireshark"
     ];
 
     shell = pkgs.fish;

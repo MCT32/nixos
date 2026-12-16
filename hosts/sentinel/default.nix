@@ -28,6 +28,7 @@
     ../common/optional/virtualbox.nix
     ../common/optional/vr.nix
     ../common/optional/waydroid.nix
+    ../common/optional/wireshark.nix
   ];
 
   # Bootloader.

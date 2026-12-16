@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   programs = {
@@ -25,6 +25,8 @@
     mangohud
 
     # TODO: Probably not needed for every machine with steam
-    deadlock-mod-manager # Deadlock mods
+    #inputs.grimoire.packages.${pkgs.system}.default
+
+    renderdoc
   ];
 }

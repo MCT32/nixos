@@ -46,6 +46,11 @@
     "fspy-1.0.3"
   ];
 
+  nix.settings = {
+    extra-substituters = [ "https://grimoire.cachix.org/" ];
+    extra-trusted-public-keys = [ "grimoire.cachix.org-1:5Y9dQ9wk9z4BsOnkv9t8ULcsnnaJ1zSMnzOd1dV5QbA=" ];
+  };
+
   # Enable ssh
   services.openssh = {
     enable = true;

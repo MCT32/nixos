@@ -47,6 +47,9 @@
       url = "github:TagStudioDev/TagStudio";
       inputs.nixpkgs.follows = "nixpkgs"; # Use the same package set as your flake.
     };
+
+    # Deadlock mod manager
+    grimoire.url = "github:Slush97/grimoire/stable";
   };
 
   outputs =

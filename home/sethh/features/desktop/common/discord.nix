@@ -10,10 +10,9 @@
   programs.nixcord = {
     enable = true;
 
-    discord = {
-      vencord.enable = false;
-      equicord.enable = true;
-      krisp.enable = true;
+    discord.electron = {
+      enable = true;
+      clientMod = "equicord";
     };
 
     # sitelen pona stuff

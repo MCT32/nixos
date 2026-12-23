@@ -13,6 +13,7 @@
     discord.electron = {
       enable = true;
       clientMod = "equicord";
+      krisp.enable = true;
     };
 
     # sitelen pona stuff

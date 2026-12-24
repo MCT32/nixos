@@ -6,6 +6,9 @@
         steam = {
           enable = true;
 
+          # Enable millennium
+          package = pkgs.steamWithMillennium;
+
           # Allow streaming
           remotePlay.openFirewall = true;
           # Allow transfering games
@@ -51,26 +54,37 @@
       ];
     };
 
-  flake.modules.homeManager.steam = {
-    programs = {
-      steam.config = {
-        enable = true;
+  flake.modules.homeManager.steam =
+    { pkgs, ... }:
+    {
+      programs.steam = {
+        config = {
+          enable = true;
 
-        # Notifications from the app wropper
-        notifications = true;
+          # Notifications from the app wropper
+          notifications = true;
 
-        # Close steam when settings are changed
-        onSteamRunning = "close";
+          # Close steam when settings are changed
+          onSteamRunning = "close";
 
-        # Default to proton experimental
-        defaultCompatTool = "proton_experimental";
+          # Default to proton experimental
+          defaultCompatTool = "proton_experimental";
 
-        # Use bits/s
-        displayRatesAsBits = true;
+          # Use bits/s
+          displayRatesAsBits = true;
 
-        # Create desktop entries for games
-        desktopEntries.enable = true;
+          # Create desktop entries for games
+          desktopEntries.enable = true;
+        };
+
+        # TODO: Pick a theme
+        # Will not work until this PR is merged into unstable
+        # https://nixpkgs-tracker.ocfox.me/?pr=605340
+        # theme = pkgs.millenniumThemes.space;
+
+        millenniumConfig = {
+          # TODO: Set theme conditions
+        };
       };
     };
-  };
 }

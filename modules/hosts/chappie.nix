@@ -28,6 +28,7 @@ in
         inputs.hardware.nixosModules.framework-amd-ai-300-series
         inputs.disko.nixosModules.disko
         inputs.preservation.nixosModules.preservation
+        inputs.nixos-millennium.nixosModules.default
 
         ../../hosts/common/global
         ../../hosts/common/users/sethh

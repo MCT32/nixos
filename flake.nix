@@ -43,6 +43,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Steam modding framework
+    nixos-millennium.url = "github:re1n0/nixos-millennium/release";
+
     # Nix User Repository
     nur = {
       url = "github:nix-community/NUR";

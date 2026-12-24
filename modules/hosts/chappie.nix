@@ -17,9 +17,12 @@ in
     { lib, ... }:
     {
       imports = [
+        inputs.home-manager.nixosModules.default
+
         config.flake.modules.nixos.base
 
         config.flake.modules.nixos.hyprland
+        config.flake.modules.nixos.preservation
         config.flake.modules.nixos.steam
 
         inputs.hardware.nixosModules.framework-amd-ai-300-series
@@ -33,6 +36,14 @@ in
         ../../hosts/common/optional/pipewire.nix
         ../../hosts/common/optional/preservation.nix
         ../../hosts/common/optional/wireless.nix
+      ];
+
+      home-manager.sharedModules = [
+        # TODO: Group with config, or using flake-file fo include in the same file
+        # https://flake-file.denful.dev/
+        inputs.steam-config-nix.homeModules.default
+
+        config.flake.modules.homeManager.steam
       ];
 
       # TODO: Make common

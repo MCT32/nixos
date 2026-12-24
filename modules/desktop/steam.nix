@@ -1,34 +1,45 @@
 {
   flake.modules.nixos.steam =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       programs = {
         steam = {
           enable = true;
 
+          # Allow streaming
           remotePlay.openFirewall = true;
-          #   dedicatedServer.openFirewall = true;
+          # Allow transfering games
+          localNetworkGameTransfers.openFirewall = true;
 
+          # Optimised game profile
           gamescopeSession.enable = true;
 
+          # For configuring proton prefixes
+          # TODO: Explore configuring declaritively
           protontricks.enable = true;
 
+          # GE sometimes provides better compatibility
+          # TODO: Add more versions of GE declaritively
           extraCompatPackages = with pkgs; [
             proton-ge-bin
           ];
         };
 
+        # Optimised game profile
         gamemode.enable = true;
+        # Fixes window issues, especially for older games
+        # TODO: Consider enabling for all games
         gamescope.enable = true;
       };
 
       environment.systemPackages = with pkgs; [
-        protonup-qt
         # TODO: Configure mangohud
+        # TODO: Enable for all games
         mangohud
       ];
 
       preservation.preserveAt.${config.persistance.root}.users.sethh.directories = [
+        # Stean state and games
         ".local/share/Steam"
         ".steam"
 
@@ -36,7 +47,30 @@
         ".cache/mesa_shader_cache"
         ".cache/nvidia"
 
-        # TODO: Add games
+        # TODO: Add game specific saves if needed
       ];
     };
+
+  flake.modules.homeManager.steam = {
+    programs = {
+      steam.config = {
+        enable = true;
+
+        # Notifications from the app wropper
+        notifications = true;
+
+        # Close steam when settings are changed
+        onSteamRunning = "close";
+
+        # Default to proton experimental
+        defaultCompatTool = "proton_experimental";
+
+        # Use bits/s
+        displayRatesAsBits = true;
+
+        # Create desktop entries for games
+        desktopEntries.enable = true;
+      };
+    };
+  };
 }

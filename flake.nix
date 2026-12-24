@@ -37,6 +37,12 @@
     # Nixcord
     nixcord.url = "github:FlameFlag/nixcord";
 
+    # Declaritive steam
+    steam-config-nix = {
+      url = "github:different-name/steam-config-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Nix User Repository
     nur = {
       url = "github:nix-community/NUR";
@@ -52,7 +58,5 @@
     import-tree.url = "github:vic/import-tree";
   };
 
-  outputs = inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; }
-      (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

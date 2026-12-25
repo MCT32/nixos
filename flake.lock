@@ -387,11 +387,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797919166,
-        "narHash": "sha256-D55/kJ8wo28J3CDcWqII+GNdKq4y7NM/JEOcjv6atig=",
+        "lastModified": 1798149407,
+        "narHash": "sha256-fx6K1sQgUibxyAixwy0ZbEZcRgyLK3mVSguMY+92ooA=",
         "owner": "re1n0",
         "repo": "nixos-millennium",
-        "rev": "85cc998f8224fc0db12bbda3800b54fffd2a5cf3",
+        "rev": "96389dab102672df551c4abebb95dfe7a05e0745",
         "type": "github"
       },
       "original": {

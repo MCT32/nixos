@@ -99,8 +99,10 @@
           # https://github.com/BlafKing/steam-global-launch-options/pull/7
           # And the package gets updated upstream
           # https://github.com/re1n0/nixos-millennium/blob/master/pkgs/millennium-plugins/global-launch-options.nix
-          (pkgs.callPackage ../../pkgs/millennium-plugins/global-launch-options.nix {})
+          (pkgs.callPackage ../../pkgs/millennium-plugins/global-launch-options.nix { })
+          pkgs.millenniumPlugins.non-steam-playtimes # TODO: Try syncing after setting up syncthing
           pkgs.millenniumPlugins.protondb
+          pkgs.millenniumPlugins.size-on-disk
         ];
       };
     };

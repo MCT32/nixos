@@ -88,9 +88,15 @@
           # https://github.com/BlafKing/steam-global-launch-options/issues/6
         };
 
-        plugins = with pkgs.millenniumPlugins; [
+        # plugins = with pkgs.millenniumPlugins; [
+        plugins = [
           # Enabling stuff like mangohud globally
-          global-launch-options
+          # TODO: Change if this gets merged
+          # https://github.com/BlafKing/steam-global-launch-options/pull/7
+          # And the package gets updated upstream
+          # https://github.com/re1n0/nixos-millennium/blob/master/pkgs/millennium-plugins/global-launch-options.nix
+          (pkgs.callPackage ../../pkgs/millennium-plugins/global-launch-options.nix {})
+          pkgs.millenniumPlugins.protondb
         ];
       };
     };

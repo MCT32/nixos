@@ -82,8 +82,14 @@
 
         millenniumConfig = {
           # TODO: Set theme conditions
-          # TODO: Declaritively set global launch options if the plugin is made to use the configuration API
-          # https://github.com/BlafKing/steam-global-launch-options/issues/6
+
+          # Plugin configs
+          plugins = {
+            global_launch_options.config = {
+              globalLaunchOptions = "mangohud %command%";
+              excludedGameIds = "";
+            };
+          };
         };
 
         # plugins = with pkgs.millenniumPlugins; [

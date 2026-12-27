@@ -78,8 +78,6 @@
         };
 
         # TODO: Pick a theme
-        # Will not work until this PR is merged into unstable
-        # https://nixpkgs-tracker.ocfox.me/?pr=605340
         # theme = pkgs.millenniumThemes.space;
 
         millenniumConfig = {

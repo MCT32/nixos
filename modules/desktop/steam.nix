@@ -35,12 +35,6 @@
         gamescope.enable = true;
       };
 
-      environment.systemPackages = with pkgs; [
-        # TODO: Configure mangohud
-        # TODO: Enable for all games
-        mangohud
-      ];
-
       preservation.preserveAt.${config.persistance.root}.users.sethh.directories = [
         # Stean state and games
         ".local/share/Steam"
@@ -57,53 +51,70 @@
   flake.modules.homeManager.steam =
     { pkgs, ... }:
     {
-      programs.steam = {
-        config = {
-          enable = true;
+      programs = {
+        steam = {
+          config = {
+            enable = true;
 
-          # Notifications from the app wropper
-          notifications = true;
+            # Notifications from the app wropper
+            notifications = true;
 
-          # Close steam when settings are changed
-          onSteamRunning = "close";
+            # Close steam when settings are changed
+            onSteamRunning = "close";
 
-          # Default to proton experimental
-          defaultCompatTool = "proton_experimental";
+            # Default to proton experimental
+            defaultCompatTool = "proton_experimental";
 
-          # Use bits/s
-          displayRatesAsBits = true;
+            # Use bits/s
+            displayRatesAsBits = true;
 
-          # Create desktop entries for games
-          desktopEntries.enable = true;
-        };
+            # Create desktop entries for games
+            desktopEntries.enable = true;
+          };
 
-        # TODO: Pick a theme
-        # theme = pkgs.millenniumThemes.space;
+          # TODO: Pick a theme
+          # theme = pkgs.millenniumThemes.space;
 
-        millenniumConfig = {
-          # TODO: Set theme conditions
+          millenniumConfig = {
+            # TODO: Set theme conditions
 
-          # Plugin configs
-          plugins = {
-            global_launch_options.config = {
-              globalLaunchOptions = "mangohud %command%";
-              excludedGameIds = "";
+            # Plugin configs
+            plugins = {
+              global_launch_options.config = {
+                globalLaunchOptions = "mangohud %command%";
+                excludedGameIds = "";
+              };
             };
           };
+
+          # plugins = with pkgs.millenniumPlugins; [
+          plugins = [
+            # Enabling stuff like mangohud globally
+            # TODO: Change if this gets merged
+            # https://github.com/BlafKing/steam-global-launch-options/pull/7
+            # And the package gets updated upstream
+            # https://github.com/re1n0/nixos-millennium/blob/master/pkgs/millennium-plugins/global-launch-options.nix
+            (pkgs.callPackage ../../pkgs/millennium-plugins/global-launch-options.nix { })
+            pkgs.millenniumPlugins.non-steam-playtimes # TODO: Try syncing after setting up syncthing
+            pkgs.millenniumPlugins.protondb
+            pkgs.millenniumPlugins.size-on-disk
+          ];
         };
 
-        # plugins = with pkgs.millenniumPlugins; [
-        plugins = [
-          # Enabling stuff like mangohud globally
-          # TODO: Change if this gets merged
-          # https://github.com/BlafKing/steam-global-launch-options/pull/7
-          # And the package gets updated upstream
-          # https://github.com/re1n0/nixos-millennium/blob/master/pkgs/millennium-plugins/global-launch-options.nix
-          (pkgs.callPackage ../../pkgs/millennium-plugins/global-launch-options.nix { })
-          pkgs.millenniumPlugins.non-steam-playtimes # TODO: Try syncing after setting up syncthing
-          pkgs.millenniumPlugins.protondb
-          pkgs.millenniumPlugins.size-on-disk
-        ];
+        mangohud = {
+          enable = true;
+          settings = {
+            gpu_stats = true;
+            cpu_stats = true;
+
+            vram = true;
+            ram = true;
+            swap = true;
+
+            fps = true;
+            frametime = true;
+          };
+        };
       };
     };
 }

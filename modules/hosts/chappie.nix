@@ -23,7 +23,6 @@ in
 
         config.flake.modules.nixos.hyprland
         config.flake.modules.nixos.preservation
-        config.flake.modules.nixos.steam
 
         inputs.hardware.nixosModules.framework-amd-ai-300-series
         inputs.disko.nixosModules.disko
@@ -44,6 +43,8 @@ in
         # https://flake-file.denful.dev/
         inputs.steam-config-nix.homeModules.default
       ];
+
+      os.gaming.steam.enable = true;
 
       # TODO: Make common
       boot = {

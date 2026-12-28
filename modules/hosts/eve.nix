@@ -36,6 +36,8 @@ in
         ../../hosts/common/optional/wireless.nix
       ];
 
+      os.gaming.steam.enable = true;
+
       # TODO: Make common
       boot = {
         # Bootloader.

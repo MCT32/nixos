@@ -20,7 +20,6 @@ in
         config.flake.modules.nixos.base
 
         config.flake.modules.nixos.hyprland
-        config.flake.modules.nixos.steam
 
         inputs.hardware.nixosModules.common-gpu-nvidia
         inputs.hardware.nixosModules.common-cpu-amd
@@ -43,6 +42,8 @@ in
         ../../hosts/common/optional/vr.nix
         ../../hosts/common/optional/waydroid.nix
       ];
+
+      os.gaming.steam.enable = true;
 
       # TODO: Make common
       boot = {

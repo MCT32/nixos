@@ -19,10 +19,10 @@ mkProtonBinDerivation (finalAttrs: {
 
   variants = {
     "x86_64-linux" = {
-      toolName = "${finalAttrs.version}-x86_64";
+      toolName = "${finalAttrs.version}";
       src = fetchzip {
-        url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
-        hash = lib.fakeHash;
+        url = "https://github.com/SpookySkeletons/proton-rtsp/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
+        hash = "sha256-ENLAPkz6PhqBpGibwjnWJE8NEnUnmoM81IuPQB9Ufoc=";
       };
     };
   };

@@ -260,7 +260,8 @@
                 [
                   "hl.exec_cmd(\"waybar\")"
                   "hl.exec_cmd(\"discord\", {workspace = \"name:discord silent\"})"
-                  "hl.exec_cmd(\"qutebrowser\", {workspace = \"name:browser silent\"})"
+                  # TODO: Use XDG for browser
+                  "hl.exec_cmd(\"librewolf\", {workspace = \"name:browser silent\"})"
                   "hl.exec_cmd(\"tidal-hifi\", {workspace = \"name:music silent\"})"
                 ]
                 ++ lib.optionals osConfig.programs.steam.enable [
@@ -279,7 +280,7 @@
             no_initial_focus = true;
           }
           {
-            match.class = "^(org.qutebrowser.qutebrowser)$";
+            match.class = "^(librewolf)$";
             workspace = "name:browser";
           }
           {

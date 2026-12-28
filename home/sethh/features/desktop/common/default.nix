@@ -7,7 +7,6 @@
   imports = [
     ./discord.nix
     ./librewolf
-    ./qutebrowser
   ];
 
   # TODO: Make this not common

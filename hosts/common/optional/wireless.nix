@@ -10,9 +10,9 @@
     enable = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    wpa_supplicant_gui
-  ];
+  # environment.systemPackages = with pkgs; [
+  #   wpa_supplicant_gui
+  # ];
 
   # Get wireless secrets from sops
   sops.secrets.wireless = {

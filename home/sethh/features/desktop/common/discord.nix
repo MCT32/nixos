@@ -10,9 +10,9 @@
   programs.nixcord = {
     enable = true;
 
-    discord = {
-      vencord.enable = false;
-      equicord.enable = true;
+    discord.electron = {
+      enable = true;
+      clientMod = "equicord";
       krisp.enable = true;
     };
 

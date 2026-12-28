@@ -43,8 +43,6 @@ in
         # TODO: Group with config, or using flake-file fo include in the same file
         # https://flake-file.denful.dev/
         inputs.steam-config-nix.homeModules.default
-
-        config.flake.modules.homeManager.steam
       ];
 
       # TODO: Make common

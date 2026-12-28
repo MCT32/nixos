@@ -25,6 +25,7 @@
           # TODO: Add more versions of GE declaritively
           extraCompatPackages = with pkgs; [
             proton-ge-bin
+            proton-rtsp-bin
           ];
         };
 
@@ -67,7 +68,16 @@
               displayRatesAsBits = true;
 
               # Create desktop entries for games
-              desktopEntries.enable = true;
+              desktopEntries.enable = false;
+
+              # Game configs
+              apps = {
+                # VRChat
+                "438100" = {
+                  name = "VRChat";
+                  compatTool = pkgs.proton-rtsp-bin;
+                };
+              };
             };
 
             # TODO: Pick a theme

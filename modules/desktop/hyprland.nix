@@ -59,8 +59,8 @@
 
                 config = {
                   general = {
-                    gaps_in = 7;
-                    gaps_out = 15;
+                    gaps_in = 0;
+                    gaps_out = 0;
 
                     border_size = 1;
                   };
@@ -68,6 +68,8 @@
                   decoration = {
                     blur.passes = 3;
                   };
+
+                  animations.enabled = false;
                 };
 
                 # TODO: Fix monitors module

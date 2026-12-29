@@ -19,8 +19,6 @@ in
       imports = [
         config.flake.modules.nixos.base
 
-        config.flake.modules.nixos.hyprland
-
         inputs.hardware.nixosModules.common-gpu-intel
         inputs.hardware.nixosModules.common-cpu-intel
         inputs.hardware.nixosModules.common-pc-ssd
@@ -36,7 +34,11 @@ in
         ../../hosts/common/optional/wireless.nix
       ];
 
-      os.gaming.steam.enable = true;
+      os = {
+        desktop.hyprland.enable = true;
+
+        gaming.steam.enable = true;
+      };
 
       # TODO: Make common
       boot = {

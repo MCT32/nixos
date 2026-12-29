@@ -4,7 +4,6 @@
 
     ./features/art
     ./features/cli/wireless
-    ./features/desktop/hyprland
     ./features/desktop/keepassxc
     ./features/gaming/retroarch
     ./features/pass

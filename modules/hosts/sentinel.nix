@@ -19,8 +19,6 @@ in
       imports = [
         config.flake.modules.nixos.base
 
-        config.flake.modules.nixos.hyprland
-
         inputs.hardware.nixosModules.common-gpu-nvidia
         inputs.hardware.nixosModules.common-cpu-amd
         inputs.hardware.nixosModules.common-pc-ssd
@@ -43,7 +41,11 @@ in
         ../../hosts/common/optional/waydroid.nix
       ];
 
-      os.gaming.steam.enable = true;
+      os = {
+        desktop.hyprland.enable = true;
+
+        gaming.steam.enable = true;
+      };
 
       # TODO: Make common
       boot = {

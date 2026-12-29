@@ -21,7 +21,6 @@ in
 
         config.flake.modules.nixos.base
 
-        config.flake.modules.nixos.hyprland
         config.flake.modules.nixos.preservation
 
         inputs.hardware.nixosModules.framework-amd-ai-300-series
@@ -44,7 +43,11 @@ in
         inputs.steam-config-nix.homeModules.default
       ];
 
-      os.gaming.steam.enable = true;
+      os = {
+        desktop.hyprland.enable = true;
+
+        gaming.steam.enable = true;
+      };
 
       # TODO: Make common
       boot = {

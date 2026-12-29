@@ -3,6 +3,7 @@
   flake.modules.nixos.base.imports = with config.flake.modules.nixos; [
     custom-packages
     hyprland
+    hyprland-binds
     nix
     steam
     tailscale

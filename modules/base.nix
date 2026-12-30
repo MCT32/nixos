@@ -7,5 +7,6 @@
     nix
     steam
     tailscale
+    waybar
   ];
 }

@@ -13,6 +13,8 @@
       options.os.desktop.hyprland.enable = lib.mkEnableOption "Hyprland";
 
       config = lib.mkIf cfg.enable {
+        os.desktop.waybar.enable = lib.mkDefault true;
+
         programs.hyprland = {
           enable = true;
           xwayland.enable = true;
@@ -26,7 +28,6 @@
             ../../home/sethh/features/desktop/hyprland/hyprpaper.nix
             ../../home/sethh/features/desktop/hyprland/mako.nix
             ../../home/sethh/features/desktop/hyprland/screenshot.nix
-            ../../home/sethh/features/desktop/hyprland/waybar.nix
           ];
 
           wayland.windowManager.hyprland = {

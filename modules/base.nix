@@ -6,6 +6,7 @@
     hyprland-binds
     nix
     steam
+    stylix
     tailscale
     waybar
   ];

@@ -11,7 +11,6 @@
     ./fish.nix
     ./locale.nix
     ./sops.nix
-    ./stylix.nix
   ]
   ++ (builtins.attrValues outputs.nixosModules);
 

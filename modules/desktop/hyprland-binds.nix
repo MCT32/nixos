@@ -1,209 +1,99 @@
 {
   flake.modules.nixos.hyprland-binds =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       home-manager.users.sethh.wayland.windowManager.hyprland = {
         # Ensure lua
         configType = "lua";
 
         settings = {
+          # TODO: Remove after migrating grim and hyprlock
           mod = {
             _var = "SUPER";
           };
 
-          menu = {
-            _var = "rofi -show drun";
-          };
-
           # TODO: Consider experimenting with submaps
           bind =
-            map
-              (
-                {
-                  keys,
-                  dispatcher,
-                  flags ? { },
-                }:
-                {
-                  _args = [
-                    keys
-                    (lib.generators.mkLuaInline dispatcher)
-                    flags
-                  ];
-                }
-              )
-              (
-                [
-                  # TODO: Dont hardcode
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + Q\"";
-                    dispatcher = "hl.dsp.exec_cmd(\"${pkgs.kitty}/bin/kitty\")";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + C\"";
-                    dispatcher = "hl.dsp.window.close()";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + M\"";
-                    dispatcher = "hl.dsp.exec_cmd(\"uwsm stop\")";
-                  }
-                  # TODO: Dont hardcode
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + E\"";
-                    dispatcher = "hl.dsp.exec_cmd(\"${pkgs.kitty}/bin/kitty ${pkgs.yazi}/bin/yazi\")";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + V\"";
-                    dispatcher = "hl.dsp.window.float()";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + R\"";
-                    dispatcher = "hl.dsp.exec_cmd(menu)";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + P\"";
-                    dispatcher = "hl.dsp.window.pseudo()";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + J\"";
-                    dispatcher = "hl.dsp.layout(\"togglesplit\")";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + F\"";
-                    dispatcher = "hl.dsp.window.fullscreen()";
-                  }
+            let
+              inherit (lib.generators) mkLuaInline;
 
-                  # Focus
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + left\"";
-                    dispatcher = "hl.dsp.focus({direction = \"left\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + right\"";
-                    dispatcher = "hl.dsp.focus({direction = \"right\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + up\"";
-                    dispatcher = "hl.dsp.focus({direction = \"up\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + down\"";
-                    dispatcher = "hl.dsp.focus({direction = \"down\"})";
-                  }
+              mkBindWithFlags = key: dispatcher: flags: {
+                _args = [
+                  (mkLuaInline key)
+                  (mkLuaInline dispatcher)
+                  flags
+                ];
+              };
 
-                  # Mouse
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + mouse:272\"";
-                    dispatcher = "hl.dsp.window.drag()";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + mouse:273\"";
-                    dispatcher = "hl.dsp.window.resize()";
-                  }
+              mkBind = key: dispatcher: (mkBindWithFlags key dispatcher { });
+              mkLockedBind = key: dispatcher: (mkBindWithFlags "\"${key}\"" dispatcher { locked = true; });
+              mkLockedRepeatingBind =
+                key: dispatcher:
+                (mkBindWithFlags "\"${key}\"" dispatcher {
+                  locked = true;
+                  repeating = true;
+                });
 
-                  # Media keys
-                  {
-                    keys = "XF86AudioRaiseVolume";
-                    dispatcher = "hl.dsp.exec_cmd(\"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+\")";
-                    flags = {
-                      locked = true;
-                      repeating = true;
-                    };
-                  }
-                  {
-                    keys = "XF86AudioLowerVolume";
-                    dispatcher = "hl.dsp.exec_cmd(\"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-\")";
-                    flags = {
-                      locked = true;
-                      repeating = true;
-                    };
-                  }
-                  {
-                    keys = "XF86AudioMute";
-                    dispatcher = "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle\")";
-                    flags = {
-                      locked = true;
-                    };
-                  }
-                  {
-                    keys = "XF86AudioMicMute";
-                    dispatcher = "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\")";
-                    flags = {
-                      locked = true;
-                    };
-                  }
-                  {
-                    keys = "XF86MonBrightnessUp";
-                    dispatcher = "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%+\")";
-                    flags = {
-                      locked = true;
-                      repeating = true;
-                    };
-                  }
-                  {
-                    keys = "XF86MonBrightnessDown";
-                    dispatcher = "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")";
-                    flags = {
-                      locked = true;
-                      repeating = true;
-                    };
-                  }
+              mkSuperBind = key: dispatcher: (mkBind "\"SUPER + ${key}\"" dispatcher);
+              mkShiftSuperBind = key: dispatcher: (mkSuperBind "SHIFT + ${key}" dispatcher);
 
-                  # Workspaces
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + D\"";
-                    dispatcher = "hl.dsp.focus({workspace = \"name:discord\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + SHIFT + D\"";
-                    dispatcher = "hl.dsp.window.move({workspace = \"name:discord\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + A\"";
-                    dispatcher = "hl.dsp.focus({workspace = \"name:browser\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + SHIFT + A\"";
-                    dispatcher = "hl.dsp.window.move({workspace = \"name:browser\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + T\"";
-                    dispatcher = "hl.dsp.focus({workspace = \"name:music\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + SHIFT + T\"";
-                    dispatcher = "hl.dsp.window.move({workspace = \"name:music\"})";
-                  }
-                ]
-                ++ lib.optionals config.os.gaming.steam.enable [
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + S\"";
-                    dispatcher = "hl.dsp.focus({workspace = \"name:steam\"})";
-                  }
-                  {
-                    keys = lib.generators.mkLuaInline "mod .. \" + SHIFT + S\"";
-                    dispatcher = "hl.dsp.window.move({workspace = \"name:steam\"})";
-                  }
-                ]
-                ++ (builtins.concatLists (
-                  builtins.genList (
-                    i:
-                    let
-                      ws = i + 1;
-                    in
-                    [
-                      {
-                        keys = lib.generators.mkLuaInline "mod .. \" + code:1${toString i}\"";
-                        dispatcher = "hl.dsp.focus({workspace = \"${toString ws}\"})";
-                      }
-                      {
-                        keys = lib.generators.mkLuaInline "mod .. \" + SHIFT + code:1${toString i}\"";
-                        dispatcher = "hl.dsp.window.move({workspace = \"${toString ws}\"})";
-                      }
-                    ]
-                  ) 9
-                ))
-              );
+              mkCommandBind = key: app: (mkSuperBind key "hl.dsp.exec_cmd(\"${app}\")");
+
+              mkWorkspaceBinds = key: workspace: [
+                (mkSuperBind key "hl.dsp.focus({workspace = \"${workspace}\"})")
+                (mkShiftSuperBind key "hl.dsp.window.move({workspace = \"${workspace}\"})")
+              ];
+            in
+            [
+              # Applications
+              # TODO: Dont hardcode
+              (mkCommandBind "Q" "${pkgs.kitty}/bin/kitty")
+              # TODO: Dont hardcode
+              (mkCommandBind "E" "${pkgs.kitty}/bin/kitty ${pkgs.yazi}/bin/yazi")
+              (mkCommandBind "R" "${pkgs.rofi}/bin/rofi -show drun")
+
+              (mkSuperBind "C" "hl.dsp.window.close()")
+              # TODO: Replace with hyprshutdown
+              (mkSuperBind "M" "hl.dsp.exit()")
+              (mkSuperBind "V" "hl.dsp.window.float()")
+              (mkSuperBind "P" "hl.dsp.window.pseudo()")
+              (mkSuperBind "J" "hl.dsp.layout(\"togglesplit\")")
+              (mkSuperBind "F" "hl.dsp.window.fullscreen()")
+
+              # Focus
+              (mkSuperBind "left" "hl.dsp.focus({direction = \"left\"})")
+              (mkSuperBind "right" "hl.dsp.focus({direction = \"right\"})")
+              (mkSuperBind "up" "hl.dsp.focus({direction = \"up\"})")
+              (mkSuperBind "down" "hl.dsp.focus({direction = \"down\"})")
+
+              # Mouse
+              (mkSuperBind "mouse:272" "hl.dsp.window.drag()")
+              (mkSuperBind "mouse:273" "hl.dsp.window.resize()")
+
+              # Media keys
+              (mkLockedRepeatingBind "XF86AudioRaiseVolume" "hl.dsp.exec_cmd(\"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+\")")
+              (mkLockedRepeatingBind "XF86AudioLowerVolume" "hl.dsp.exec_cmd(\"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-\")")
+              (mkLockedBind "XF86AudioMute" "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle\")")
+              (mkLockedBind "XF86AudioMicMute" "hl.dsp.exec_cmd(\"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\")")
+              (mkLockedRepeatingBind "XF86MonBrightnessUp" "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%+\")")
+              (mkLockedRepeatingBind "XF86MonBrightnessDown" "hl.dsp.exec_cmd(\"brightnessctl -e4 -n2 set 5%-\")")
+            ]
+            ++ builtins.concatLists [
+              # Workspaces
+              (mkWorkspaceBinds "A" "name:browser")
+              (mkWorkspaceBinds "D" "name:discord")
+              (mkWorkspaceBinds "T" "name:music")
+              (lib.optionals config.os.gaming.steam.enable (mkWorkspaceBinds "S" "name:steam"))
+              # Numbered workspaces
+              (builtins.concatLists (
+                builtins.genList (i: mkWorkspaceBinds "code:1${toString i}" (toString (i + 1))) 9
+              ))
+            ];
         };
       };
     };

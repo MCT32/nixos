@@ -17,14 +17,12 @@
                 mainBar = {
                   layer = "bottom";
                   position = "top";
-                  height = 50;
-                  #       output = [
-                  #         "DP-1"
-                  #       ];
+                  height = 30;
                   # TODO: Add pomodoro timer
                   # TODO: Add unread emails
                   modules-left = [
                     "hyprland/workspaces"
+                    # TODO: Configure after binds
                     "hyprland/submap"
                   ];
                   modules-center = [ "clock" ];
@@ -36,7 +34,6 @@
                     "tray"
                   ];
 
-                  # -- LEFT SIDE --
                   clock = {
                     format = "{:%H:%M %a %d %b}";
                   };
@@ -104,6 +101,7 @@
                 };
               };
 
+              # TODO: Continue styling
               style = ''
                 * {
                   color: @base05;
@@ -113,12 +111,7 @@
 
                 window#waybar {
                   all:unset;
-                }
-
-                .modules-left,
-                .modules-center,
-                .modules-right {
-                  margin: 15px 15px 0px 15px;
+                  background: @base01;
                 }
 
                 .modules-left {
@@ -137,12 +130,15 @@
                 #network,
                 #battery,
                 #tray {
-                  background: @base00;
-                  margin: 0px 5px;
-                  padding: 0px 15px;
                 }
+
+                #workspaces button {
+                  padding: 0;
+                  border-radius: 0;
+                }
+
                 #workspaces button.active {
-                  color: @base0D;
+                  background: @base02;
                 }
               '';
             };

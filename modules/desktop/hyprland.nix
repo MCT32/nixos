@@ -2,7 +2,6 @@
   flake.modules.nixos.hyprland =
     {
       config,
-      osConfig,
       lib,
       ...
     }:
@@ -13,7 +12,10 @@
       options.os.desktop.hyprland.enable = lib.mkEnableOption "Hyprland";
 
       config = lib.mkIf cfg.enable {
-        os.desktop.waybar.enable = lib.mkDefault true;
+        os.desktop = {
+          hyprlock.enable = lib.mkDefault true;
+          waybar.enable = lib.mkDefault true;
+        };
 
         programs.hyprland = {
           enable = true;
@@ -24,7 +26,6 @@
           imports = [
             ../../home/sethh/features/desktop/common
 
-            ../../home/sethh/features/desktop/hyprland/hyprlock.nix
             ../../home/sethh/features/desktop/hyprland/hyprpaper.nix
             ../../home/sethh/features/desktop/hyprland/mako.nix
             ../../home/sethh/features/desktop/hyprland/screenshot.nix

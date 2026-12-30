@@ -4,6 +4,7 @@
     custom-packages
     hyprland
     hyprland-binds
+    hyprlock
     nix
     steam
     stylix
